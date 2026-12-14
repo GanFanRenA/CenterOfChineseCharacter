@@ -1,0 +1,31 @@
+{
+  "id": "YeZiGongChangZuiHanJiangXingCao",
+  "family": "YEFONTZuiHanJiangXingCao 標準",
+  "style": "Regular",
+  "weight": 400,
+  "file": "YeZiGongChangZuiHanJiangXingCao-2.ttf",
+  "sha256": "365198a02ab59afd924f1cc3bffc88e4db7f1e2c836bc1110f0f136f2dd078db",
+  "size_bytes": 5486956,
+  "version": "Version 1.000",
+  "variable": false,
+  "source": {
+    "note": "user-provided font; no official download source recorded"
+  },
+  "license": null,
+  "license_file": null,
+  "metrics": {
+    "units_per_em": 1000,
+    "typo_ascender": 870,
+    "typo_descender": -130,
+    "em_box_center_above_baseline": 370.0
+  },
+  "counts": {
+    "glyphs": 7227,
+    "cmap_codepoints": 7159,
+    "cjk_unified_ideographs": 6769
+  },
+  "charset_default": {
+    "definition": "cmap-mapped CJK UNIFIED IDEOGRAPH codepoints plus U+3007",
+    "count": 6769
+  }
+}

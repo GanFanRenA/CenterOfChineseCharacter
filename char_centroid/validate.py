@@ -10,17 +10,20 @@ from . import io
 from . import render as rendermod
 
 # (char, x_center_pct, y_baseline_pct) from the pinned font at 256 ppem.
-GOLDEN = [
-    ("中", -0.053, 42.212),
-    ("永", -1.951, 34.798),
-    ("卜", -0.136, 38.325),
-    ("下", 3.313, 50.046),
-    ("心", -1.352, 27.937),
-    ("一", 0.192, 39.014),
-    ("书", 6.983, 41.434),
-    ("厂", -14.710, 52.276),
-    ("飞", 14.003, 44.864),
-]
+# Golden values are font-specific: only fonts listed here get a golden check.
+GOLDEN_BY_FONT = {
+    "noto-sans-sc-400": [
+        ("中", -0.053, 42.212),
+        ("永", -1.951, 34.798),
+        ("卜", -0.136, 38.325),
+        ("下", 3.313, 50.046),
+        ("心", -1.352, 27.937),
+        ("一", 0.192, 39.014),
+        ("书", 6.983, 41.434),
+        ("厂", -14.710, 52.276),
+        ("飞", 14.003, 44.864),
+    ],
+}
 CONVERGENCE_CHARS = list("中永卜下心一人刀力木书山")
 GOLDEN_TOL = 0.01
 CONVERGENCE_TOL = 0.02
@@ -71,42 +74,49 @@ def _validate_font(spec, out_root):
 
     em_center = spec.em_center_pct
 
-    # Golden values at production resolution.
+    # Golden values at production resolution (only for fonts that define them).
     renderer = rendermod.Renderer(spec.file_path, spec.weight, PPEM)
-    max_golden = 0.0
-    golden_present = True
-    golden_rows = []
-    for ch, gx, gy in GOLDEN:
-        m = _measure(renderer, ch, em_center)
-        if m is None:
-            golden_present = False
-            golden_rows.append({"char": ch, "detail": "empty"})
-            continue
-        x, yb, _yc, _area = m
-        dx, dy = abs(x - gx), abs(yb - gy)
-        max_golden = max(max_golden, dx, dy)
-        golden_rows.append(
-            {"char": ch, "x": round(x, 4), "y_baseline": round(yb, 4),
-             "dx": round(dx, 4), "dy": round(dy, 4)}
+    golden = GOLDEN_BY_FONT.get(spec.id)
+    if golden is None:
+        checks.append(_check("golden_centroids", True, skipped=True,
+                             detail="no golden values defined for this font"))
+    else:
+        max_golden = 0.0
+        golden_present = True
+        golden_rows = []
+        for ch, gx, gy in golden:
+            m = _measure(renderer, ch, em_center)
+            if m is None:
+                golden_present = False
+                golden_rows.append({"char": ch, "detail": "empty"})
+                continue
+            x, yb, _yc, _area = m
+            dx, dy = abs(x - gx), abs(yb - gy)
+            max_golden = max(max_golden, dx, dy)
+            golden_rows.append(
+                {"char": ch, "x": round(x, 4), "y_baseline": round(yb, 4),
+                 "dx": round(dx, 4), "dy": round(dy, 4)}
+            )
+        checks.append(
+            _check(
+                "golden_centroids",
+                golden_present and max_golden <= GOLDEN_TOL,
+                max_abs_diff_pct_em=round(max_golden, 4),
+                tolerance_pct_em=GOLDEN_TOL,
+                rows=golden_rows,
+            )
         )
-    checks.append(
-        _check(
-            "golden_centroids",
-            golden_present and max_golden <= GOLDEN_TOL,
-            max_abs_diff_pct_em=round(max_golden, 4),
-            tolerance_pct_em=GOLDEN_TOL,
-            rows=golden_rows,
-        )
-    )
 
     # Resolution convergence 256 vs 512 ppem.
     r512 = rendermod.Renderer(spec.file_path, spec.weight, 512)
     max_conv = 0.0
+    conv_missing = False
     conv_rows = []
     for ch in CONVERGENCE_CHARS:
         a = _measure(renderer, ch, em_center)
         c = _measure(r512, ch, em_center)
         if a is None or c is None:
+            conv_missing = True
             conv_rows.append({"char": ch, "detail": "empty"})
             continue
         dx, dy = abs(a[0] - c[0]), abs(a[1] - c[1])
@@ -119,7 +129,7 @@ def _validate_font(spec, out_root):
     checks.append(
         _check(
             "resolution_convergence_256_vs_512",
-            max_conv <= CONVERGENCE_TOL,
+            (not conv_missing) and max_conv <= CONVERGENCE_TOL,
             max_abs_diff_pct_em=round(max_conv, 4),
             tolerance_pct_em=CONVERGENCE_TOL,
             rows=conv_rows,

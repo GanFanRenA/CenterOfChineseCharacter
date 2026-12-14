@@ -1,0 +1,31 @@
+{
+  "id": "AaSongHuiZongGuoBaoShouJinShu",
+  "family": "Aa宋徽宗国宝瘦金书",
+  "style": "Regular",
+  "weight": 400,
+  "file": "AaSongHuiZongGuoBaoShouJinShu-2.ttf",
+  "sha256": "e488981abc453c3136fe78dfb27203f5c380d62a5046620ff781e1e75bc5364d",
+  "size_bytes": 15252828,
+  "version": "Version 1.000",
+  "variable": false,
+  "source": {
+    "note": "user-provided font; no official download source recorded"
+  },
+  "license": null,
+  "license_file": null,
+  "metrics": {
+    "units_per_em": 1000,
+    "typo_ascender": 881,
+    "typo_descender": -244,
+    "em_box_center_above_baseline": 318.5
+  },
+  "counts": {
+    "glyphs": 22049,
+    "cmap_codepoints": 22050,
+    "cjk_unified_ideographs": 20902
+  },
+  "charset_default": {
+    "definition": "cmap-mapped CJK UNIFIED IDEOGRAPH codepoints plus U+3007",
+    "count": 20903
+  }
+}

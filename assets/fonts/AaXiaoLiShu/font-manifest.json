@@ -1,0 +1,31 @@
+{
+  "id": "AaXiaoLiShu",
+  "family": "Aaxiaolishu",
+  "style": "Regular",
+  "weight": 400,
+  "file": "AaXiaoLiShu-2.ttf",
+  "sha256": "5dc899d99351e12f2263f7e99c205f284350e65f5081d66e5d9121f7ac1947af",
+  "size_bytes": 5925584,
+  "version": "Version 1.000",
+  "variable": false,
+  "source": {
+    "note": "user-provided font; no official download source recorded"
+  },
+  "license": null,
+  "license_file": null,
+  "metrics": {
+    "units_per_em": 1000,
+    "typo_ascender": 850,
+    "typo_descender": -150,
+    "em_box_center_above_baseline": 350.0
+  },
+  "counts": {
+    "glyphs": 10020,
+    "cmap_codepoints": 10022,
+    "cjk_unified_ideographs": 8877
+  },
+  "charset_default": {
+    "definition": "cmap-mapped CJK UNIFIED IDEOGRAPH codepoints plus U+3007",
+    "count": 8878
+  }
+}

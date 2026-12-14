@@ -1,0 +1,31 @@
+{
+  "id": "AaShiJianHuiSuXianTiaoYuanTi",
+  "family": "Aa时间回溯线条圆体",
+  "style": "Regular",
+  "weight": 400,
+  "file": "AaShiJianHuiSuXianTiaoYuanTi-2.ttf",
+  "sha256": "1a8ac3d9e8d4f47fa4c1668dd8cbec4ec08619f0b4a6ba82cf23e0fa265bdf8f",
+  "size_bytes": 11698256,
+  "version": "Version 1.000",
+  "variable": false,
+  "source": {
+    "note": "user-provided font; no official download source recorded"
+  },
+  "license": null,
+  "license_file": null,
+  "metrics": {
+    "units_per_em": 1000,
+    "typo_ascender": 881,
+    "typo_descender": -243,
+    "em_box_center_above_baseline": 319.0
+  },
+  "counts": {
+    "glyphs": 22054,
+    "cmap_codepoints": 22053,
+    "cjk_unified_ideographs": 20906
+  },
+  "charset_default": {
+    "definition": "cmap-mapped CJK UNIFIED IDEOGRAPH codepoints plus U+3007",
+    "count": 20907
+  }
+}

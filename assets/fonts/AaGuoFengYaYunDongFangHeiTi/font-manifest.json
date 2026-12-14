@@ -1,0 +1,31 @@
+{
+  "id": "AaGuoFengYaYunDongFangHeiTi",
+  "family": "Aa国风雅韵东方黑体",
+  "style": "Regular",
+  "weight": 400,
+  "file": "AaGuoFengYaYunDongFangHeiTi-2.ttf",
+  "sha256": "014f122e49c01a9082670b4a07ad23c8bb4c28242a9225e8f32e382b53c0dffe",
+  "size_bytes": 10257444,
+  "version": "Version 1.000",
+  "variable": false,
+  "source": {
+    "note": "user-provided font; no official download source recorded"
+  },
+  "license": null,
+  "license_file": null,
+  "metrics": {
+    "units_per_em": 1000,
+    "typo_ascender": 881,
+    "typo_descender": -235,
+    "em_box_center_above_baseline": 323.0
+  },
+  "counts": {
+    "glyphs": 22054,
+    "cmap_codepoints": 22053,
+    "cjk_unified_ideographs": 20906
+  },
+  "charset_default": {
+    "definition": "cmap-mapped CJK UNIFIED IDEOGRAPH codepoints plus U+3007",
+    "count": 20907
+  }
+}

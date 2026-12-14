@@ -1,0 +1,31 @@
+{
+  "id": "AaChaoQingHuYan-YueDuSong",
+  "family": "AaCQHY YDS (Non-Commercial Use)",
+  "style": "Regular",
+  "weight": 400,
+  "file": "AaChaoQingHuYan-YueDuSong-2.ttf",
+  "sha256": "6e466b6a43ed7a40438dd5ec178b36cca28b8a13400e3e9af4cc9b0970b4e07e",
+  "size_bytes": 12761452,
+  "version": "Version 1.000",
+  "variable": false,
+  "source": {
+    "note": "user-provided font; no official download source recorded"
+  },
+  "license": null,
+  "license_file": null,
+  "metrics": {
+    "units_per_em": 1000,
+    "typo_ascender": 852,
+    "typo_descender": -248,
+    "em_box_center_above_baseline": 302.0
+  },
+  "counts": {
+    "glyphs": 22051,
+    "cmap_codepoints": 22050,
+    "cjk_unified_ideographs": 20902
+  },
+  "charset_default": {
+    "definition": "cmap-mapped CJK UNIFIED IDEOGRAPH codepoints plus U+3007",
+    "count": 20903
+  }
+}

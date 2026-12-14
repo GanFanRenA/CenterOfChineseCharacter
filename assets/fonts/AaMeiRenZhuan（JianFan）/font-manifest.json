@@ -1,0 +1,31 @@
+{
+  "id": "AaMeiRenZhuan（JianFan）",
+  "family": "Aa美人篆（简繁）",
+  "style": "Regular",
+  "weight": 400,
+  "file": "AaMeiRenZhuan（JianFan）-2.ttf",
+  "sha256": "6d15b5eb31ec472c5852d72512aa34f99898db8bbe04bc58c9d2bcda658573a0",
+  "size_bytes": 7336648,
+  "version": "Version 1.000",
+  "variable": false,
+  "source": {
+    "note": "user-provided font; no official download source recorded"
+  },
+  "license": null,
+  "license_file": null,
+  "metrics": {
+    "units_per_em": 1000,
+    "typo_ascender": 881,
+    "typo_descender": -251,
+    "em_box_center_above_baseline": 315.0
+  },
+  "counts": {
+    "glyphs": 10112,
+    "cmap_codepoints": 10114,
+    "cjk_unified_ideographs": 8969
+  },
+  "charset_default": {
+    "definition": "cmap-mapped CJK UNIFIED IDEOGRAPH codepoints plus U+3007",
+    "count": 8970
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "AiDianGanFengYingBiXingShu",
+  "family": "AiDian-QianFengYingBiXingShu",
+  "style": "Regular",
+  "weight": 400,
+  "file": "AiDianGanFengYingBiXingShu-2.ttf",
+  "sha256": "44e6d548fadbff8b94dffae74af56e77fd67c351e71b0541275f630e0625911d",
+  "size_bytes": 4375432,
+  "version": "Version 1.001;October 13, 2025;FontCreator 15.0.0.2970 64-bit",
+  "variable": false,
+  "source": {
+    "note": "user-provided font; no official download source recorded"
+  },
+  "license": null,
+  "license_file": null,
+  "metrics": {
+    "units_per_em": 1024,
+    "typo_ascender": 800,
+    "typo_descender": -200,
+    "em_box_center_above_baseline": 300.0
+  },
+  "counts": {
+    "glyphs": 7227,
+    "cmap_codepoints": 7230,
+    "cjk_unified_ideographs": 6763
+  },
+  "charset_default": {
+    "definition": "cmap-mapped CJK UNIFIED IDEOGRAPH codepoints plus U+3007",
+    "count": 6763
+  }
+}
