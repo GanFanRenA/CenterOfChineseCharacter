@@ -1,0 +1,48 @@
+{
+  "id": "noto-sans-sc-400",
+  "family": "Noto Sans SC",
+  "style": "Regular",
+  "weight": 400,
+  "file": "NotoSansSC-VF.ttf",
+  "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+  "size_bytes": 17772300,
+  "version": "2.004-H2",
+  "version_string": "Version 2.004-H2;hotconv 1.0.118;makeotfexe 2.5.65603",
+  "variable": true,
+  "axes": {
+    "wght": {
+      "min": 100,
+      "default": 100,
+      "max": 900
+    }
+  },
+  "selected_variation": {
+    "wght": 400
+  },
+  "default_instance": "Thin",
+  "source": {
+    "repository": "https://github.com/google/fonts",
+    "path": "ofl/notosanssc/NotoSansSC[wght].ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+    "license_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/OFL.txt",
+    "retrieved": "2026-12-14"
+  },
+  "license": "SIL Open Font License 1.1",
+  "license_file": "OFL.txt",
+  "metrics": {
+    "units_per_em": 1000,
+    "typo_ascender": 880,
+    "typo_descender": -120,
+    "em_box_center_above_baseline": 380
+  },
+  "counts": {
+    "glyphs": 31036,
+    "cmap_codepoints": 30890,
+    "cjk_unified_ideographs": 27776,
+    "cjk_compatibility_ideographs_excluded": 124
+  },
+  "charset_default": {
+    "definition": "cmap-mapped CJK UNIFIED IDEOGRAPH codepoints plus U+3007",
+    "count": 27777
+  }
+}
