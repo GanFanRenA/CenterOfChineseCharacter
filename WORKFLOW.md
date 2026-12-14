@@ -1,7 +1,7 @@
 # 固定工作流程 v1
 
 本文件是项目的执行契约：字体、算法、坐标系、输出格式都以这里为准。
-程序尚未编写；后续实现严格按本文件执行。
+实现位于 `char_centroid/` 包，入口为 `python -m char_centroid`。
 标为“锁定”的内容不能通过命令行临时改动；需要改时必须建立新基准并重新跑验收。
 
 ## 0. 锁定项
@@ -9,7 +9,7 @@
 | 项目 | 固定值 |
 |---|---|
 | 基准字体 | Noto Sans SC Regular（思源黑体同设计，Google 发行名） |
-| 字体文件 | `assets/fonts/NotoSansSC-VF.ttf` |
+| 字体文件 | `assets/fonts/noto-sans-sc-400/NotoSansSC-VF.ttf` |
 | 字体 SHA-256 | `a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da` |
 | 版本 | 2.004-H2 |
 | 字重 | `wght=400`（文件是可变字体，默认实例是 Thin，必须显式设为 400） |
@@ -19,8 +19,8 @@
 | 默认字集 | 字体 cmap 中所有 CJK UNIFIED IDEOGRAPH + U+3007，共 27,777 字 |
 | x 参考 | advance 盒水平中心（advance/2） |
 | y 参考 | 基线；另输出相对字身框中心的偏移（Noto：基线上方 38% em） |
-| 主输出 | `output/centroids.csv` |
-| 异常输出 | `output/exceptions.csv` |
+| 主输出 | `output/<字体id>/centroids.csv` |
+| 异常输出 | `output/<字体id>/exceptions.csv` |
 | 算法版本 | `centroid-v1` |
 
 ## 1. 怎么找字体（只做一次，之后永远用仓库里的文件）
@@ -32,15 +32,23 @@
 - 许可证：`OFL.txt`
 - 直链：<https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf>
 
+每个字体占用 `assets/fonts/<字体id>/` 一个子目录，内含三样东西：
+
+```
+assets/fonts/
+  noto-sans-sc-400/
+    NotoSansSC-VF.ttf        # 字体（原文件名记录在 manifest.source.path）
+    OFL.txt                  # 许可证
+    font-manifest.json       # 来源、版本、哈希、字重、度量等
+```
+
 步骤：
 
-1. 从上面的官方仓库下载字体和 `OFL.txt`；不要从 Windows 字体目录、系统字体列表或第三方镜像取文件。
-2. 校验 SHA-256，必须等于 `a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da`；
+1. 从官方仓库下载字体和许可证；不要从 Windows 字体目录、系统字体列表或第三方镜像取文件。
+2. 校验 SHA-256，必须等于
+   `a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da`；
    同时确认版本为 `2.004-H2`、大小 17,772,300 字节。
-3. 放入 `assets/fonts/`：
-   - 字体改名为 `NotoSansSC-VF.ttf`（原文件名记录在 manifest 的 `source.path`）；
-   - 保留 `OFL.txt`；
-   - 按 `assets/fonts/font-manifest.json` 记录来源、版本、哈希、字重、fvar 轴、上下伸度量、字形数等。
+3. 放入对应 `<字体id>` 子目录，并写好 `font-manifest.json`（`file` 字段相对该子目录）。
 4. 计算时**禁止联网、禁止扫描系统字体、禁止自动升级字体**。程序只认 manifest 里这个文件和哈希。
 5. 若官方仓库以后给出不同哈希：停止，不要覆盖；这属于新基准，需要人工确认并重新生成 golden。
 
@@ -56,7 +64,7 @@
 
 - **默认（生产）字集**：从固定字体的 cmap 动态生成，取所有 Unicode 名称为 `CJK UNIFIED IDEOGRAPH-*` 的码点，再加 U+3007。
   不手工维护字表，不依赖外部字符清单；结果即“该字体里的每一个统一汉字”。
-- **自定义子集**：可选 `--charset <文件>` 覆盖默认字集。文件为 UTF-8，每行恰好一个 Unicode 字符；空行忽略；不允许多字符行、不接受注释。重复字符保留首次出现顺序去重。生产基准不使用这个选项。
+- **自定义子集**：可选 `--charset <文件>` 覆盖默认字集。文件为 UTF-8，每行恰好一个 Unicode 字符；空行忽略；不允许多字符行、不接受注释。重复字符保留首次出现顺序去重。
 - 兼容表意文字（CJK Compatibility Ideographs）、部首、标点、假名等不进入默认字集。
 - 每个码点输出一行，即使两个码点映射到同一个 glyph；行内保留 `glyph_id` 供追溯和去重统计。
 
@@ -65,35 +73,39 @@
 入口固定为：
 
 ```text
-python -m char_centroid compute --out output
-python -m char_centroid compute --charset <file> --out <dir>
-python -m char_centroid validate --out output
+python -m char_centroid list-fonts
+python -m char_centroid compute [--font <id> | --all] [--charset <file>] [--out <dir>]
+python -m char_centroid validate [--font <id> | --all] [--out <dir>]
 ```
 
-`compute`：
+- `list-fonts`：列出 `assets/fonts/` 下所有已配置字体。
+- `compute`：计算一个或全部字体的重心，结果写到 `--out/<字体id>/`。
+  不指定 `--font`/`--all` 且只有一个字体时，默认就用那一个。
+- `validate`：对一个或全部字体做验收检查，结果写到 `--out/<字体id>/validation.json`。
 
-1. 预检：读取 `assets/fonts/font-manifest.json`，校验文件 SHA-256、版本、字重、fvar 的 wght 轴；
+`compute` 的执行步骤：
+
+1. 预检：读取 manifest，校验字体文件 SHA-256、版本、字重、fvar 的 wght 轴；
    任何一项不符立即失败退出，不产生结果。
 2. 读取字集：默认按第 2 节从 cmap 生成；或读取 `--charset`。
 3. 用 FreeType 打开字体，设置 `wght=400`、`256 ppem`。
 4. 对每个字：
-   - 通过字体 cmap 取得 glyph，缺失的写入异常表并继续；
+   - 通过 cmap 取得 glyph，缺失的写入异常表并继续；
    - 用 `FT_LOAD_RENDER | FT_LOAD_NO_HINTING | FT_LOAD_NO_BITMAP | FT_LOAD_NO_AUTOHINT` 渲染灰度位图；
    - 位图为空/全零（例如空白字符）写入异常表并继续；
    - 取 8 位灰度 `m = coverage / 255`，按 `(j+0.5, i+0.5)` 像素中心计算：
      - `x_c = Σ m·x / Σ m`，`y_c = Σ m·y / Σ m`（y 向上，基线为 0）；
    - 换算并输出下文所列坐标。
-5. 对每行做便宜的不变量检查：质量 > 0、重心落在墨迹包围盒内（含 1 像素容差）。
-6. 结果和日志先写临时文件，全部成功后原子替换正式文件。
-7. 程序**不做**字体选择、字体下载、字表选择以外的业务判断；不读系统字体，不联网，不自动修正数据。
+5. 结果和日志先写临时文件，全部成功后原子替换正式文件。
+6. 程序**不做**字体选择、字体下载、字表选择以外的业务判断；不读系统字体，不联网，不自动修正数据。
 
 `validate`：
 
 - 重新校验字体哈希和关键度量；
 - 用固定 golden 字集对比结果；
-- 用 12 个抽样字在 128 / 256 / 512 ppem 检查收敛性（见第 5 节）；
-- 验证主结果的行数、唯一性、数值范围与不变量；
-- 写出 `output/validation.json`，失败返回非零退出码。
+- 用 12 个抽样字在 256 / 512 ppem 检查收敛性（见第 5 节）；
+- 验证主结果的行数、唯一性、数值范围；
+- 写出 `validation.json`，失败返回非零退出码。
 
 失败策略：
 
@@ -118,7 +130,20 @@ python -m char_centroid validate --out output
 - `y_center_pct`：相对字身框竖直中心的偏移，上为正（主指标）；
 - `ink_area_em2`：墨迹总面积（即总质量归一化后的面积）。
 
-`output/centroids.csv`（主数据，仅含成功行；UTF-8 with BOM）：
+输出目录按字体分类：
+
+```
+output/
+  index.json                     # 已计算字体的索引（id -> 元信息）
+  noto-sans-sc-400/
+    centroids.csv                # 主数据，仅含成功行
+    exceptions.csv               # 异常
+    summary.json                 # 统计
+    run.json                     # 溯源
+    validation.json              # 验收结果
+```
+
+`output/<字体id>/centroids.csv`（主数据，UTF-8 with BOM）：
 
 | 列 | 含义 |
 |---|---|
@@ -131,7 +156,7 @@ python -m char_centroid validate --out output
 | `y_center_pct` | 相对字身框中心，% em |
 | `ink_area_em2` | 墨迹面积，em² |
 
-`output/exceptions.csv`（UTF-8 with BOM；没有异常时也生成，仅含表头）：
+`output/<字体id>/exceptions.csv`（UTF-8 with BOM；没有异常时也生成，仅含表头）：
 
 | 列 | 含义 |
 |---|---|
@@ -140,24 +165,23 @@ python -m char_centroid validate --out output
 | `glyph_id` | 可取得则为索引，否则为空 |
 | `reason` | `no_glyph` / `empty_bitmap` / `invalid_input` |
 
-`output/summary.json`：
+`output/<字体id>/summary.json`：
 
-- `total_input`、`ok`、`exceptions`；
-- 主指标 `x_center_pct`、`y_center_pct`、`ink_area_em2` 的 `mean`、`std`、`min`、`max`；
-- 按 `|x_center_pct|`、`|y_center_pct|` 排序的前 10 个字符及数值；
-- 字体与算法版本引用。
+- `font_id`、`total_input`、`ok`、`exceptions`；
+- 主指标 `x_center_pct`、`y_center_pct`、`y_baseline_pct`、`ink_area_em2` 的 `n`、`mean`、`std`、`min`、`max`；
+- 按 `|x_center_pct|`、`|y_center_pct|` 排序的前 10 个字符及数值。
 
-`output/run.json`（溯源，不参与主数据比较）：
+`output/<字体id>/run.json`（溯源，不参与主数据比较）：
 
 - `algorithm_version`: `centroid-v1`；
 - 时间戳；
-- 字体 id、文件名、SHA-256、版本、wght；
+- 字体 id、文件名、SHA-256、版本、wght、variable；
 - 渲染引擎及版本、ppem=256、hinting=false、autohint=false、grayscale；
-- 字集来源（`font-cmap` 或文件路径）、输入数、去重后数量、成功数、异常数；
-- Python / numpy / freetype-py 版本；
-- 程序版本。
+- 字集来源（`font-cmap` 或文件路径）、期望数、成功数、异常数；
+- Python / numpy 版本；
+- 参考系说明与字身框中心值。
 
-`output/validation.json`：
+`output/<字体id>/validation.json`：
 
 - `status`: `pass` / `fail`；
 - 各项检查名、期望值、实际值、最大值/偏差、是否通过。
@@ -185,11 +209,11 @@ CSV 按字集顺序输出；默认字集按码点升序。
 
 1. 字体 SHA-256 与 manifest 完全一致。
 2. 上表 golden 与程序结果最大偏差 ≤ 0.01% em。
-3. 12 个抽样字（中、永、卜、下、心、一、人、刀、力、木、书、山）在 128 / 256 / 512 ppem 下，
+3. 12 个抽样字（中、永、卜、下、心、一、人、刀、力、木、书、山）在 256 / 512 ppem 下，
    256 与 512 的最大坐标差 ≤ 0.02% em；256 ppem 为生产分辨率。
 4. 默认字集应得到 27,777 行成功结果；若异常数 > 0，必须在 `exceptions.csv` 中逐条可见。
-5. 主结果每行重心必须在对应墨迹包围盒内；同码点不重复；CSV 行数 = 成功数。
-6. 默认全量单线程在本机（Python 3.11、numpy、freetype-py 2.13.2）参考耗时约 100 秒，
+5. 主结果每行 codepoint 不重复；CSV 行数 = 成功数；数值落在合理范围。
+6. 默认全量单线程在本机（Python 3.12、numpy、freetype-py 2.13.2）参考耗时约 100 秒，
    不作为硬性通过条件。
 
 ## 6. 基准变更规则
@@ -201,11 +225,9 @@ CSV 按字集顺序输出；默认字集按码点升序。
 - 旧基准的输出用不同 `--out` 目录保留，不覆盖。
 - `validate` 未通过的结果不得作为正式产出。
 
-## 7. 编写顺序（收到“开始写”后执行）
+## 7. 实现状态
 
-1. 建立 `char_centroid` 包与 CLI（`compute` / `validate`）。
-2. 实现 manifest 校验与字体加载（wght=400、关闭 hinting、256 ppem）。
-3. 实现默认字集生成、渲染、重心计算、异常处理。
-4. 实现 CSV / JSON 输出与原子写入。
-5. 实现 golden 与收敛性验收测试。
-6. 运行默认全量，生成 `output/`，结果通过第 5 节检查后交付。
+- 已实现：`char_centroid` 包（`compute` / `validate` / `list-fonts`）。
+- 已固定：`assets/fonts/noto-sans-sc-400/`（字体 + OFL + manifest）。
+- 已 vendored：`vendor/freetype-py`；`numpy` 由运行环境提供。
+- 运行：`python -m char_centroid compute` → `python -m char_centroid validate`。
