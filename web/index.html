@@ -226,6 +226,7 @@
   .font-label .weight { font-family: var(--mono); font-weight: 400; color: var(--muted); font-size: 12px; }
   .glyph-canvas {
     display: block;
+    box-sizing: content-box;   /* 画布逻辑尺寸 = 位图尺寸，边框不压缩内容 */
     border: 1px solid var(--line);
     border-radius: 8px;
     background: var(--surface);
@@ -352,8 +353,9 @@
 
   function loadFonts(fonts) {
     var jobs = [];
+    state.fontState = {};
     fonts.forEach(function (f) {
-      if (!f.file) return;
+      if (!f.file) { state.fontState[f.id] = "error"; return; }
       var family = "cc-font-" + f.id;
       var weightDesc = String(f.weight);
       if (f.variable && f.axes && f.axes.wght) {
@@ -364,11 +366,16 @@
         { style: "normal", weight: weightDesc });
       jobs.push(face.load().then(function (loaded) {
         document.fonts.add(loaded);
+        state.fontState[f.id] = "ok";
         return loaded;
+      }).catch(function () {
+        // 单个字体加载失败不应拖垮整页；该字体在结果里标记为不可用。
+        state.fontState[f.id] = "error";
       }));
     });
     return Promise.all(jobs).then(function () {
-      state.firstFont = fonts.find(function (f) { return f.file; }) || fonts[0] || null;
+      state.firstFont = fonts.find(function (f) { return state.fontState[f.id] === "ok"; })
+        || fonts[0] || null;
     });
   }
 
@@ -386,16 +393,20 @@
   function fmtNum(v) { return Number(v).toFixed(4); }
 
   function drawGlyph(canvas, ch, font, row) {
-    var S = 176;
+    // 1em = EM 像素；视野 = WIN em，以参考中心为中心，四周留边距避免切掉笔画。
+    var EM = 176;
+    var WIN = 1.25;
+    var W = EM * WIN;
+    var H = W;
     var dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.round(S * dpr);
-    canvas.height = Math.round(S * dpr);
-    canvas.style.width = S + "px";
-    canvas.style.height = S + "px";
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    canvas.style.width = W + "px";
+    canvas.style.height = H + "px";
 
     var ctx = canvas.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, S, S);
+    ctx.clearRect(0, 0, W, H);
 
     var fg = cssVar("--fg");
     var lineStrong = cssVar("--line-strong");
@@ -404,37 +415,50 @@
     var muted = cssVar("--muted");
 
     var family = "cc-font-" + font.id;
-    ctx.font = font.weight + " " + S + "px \"" + family + "\"";
+    ctx.font = font.weight + " " + EM + "px \"" + family + "\"";
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
 
     var upm = (font.metrics && font.metrics.units_per_em) || 1000;
     var asc = ((font.metrics && font.metrics.typo_ascender) || 880) / upm;
-    var baseline = asc * S;
-
-    ctx.fillStyle = fg;
-    ctx.fillText(ch, 0, baseline);
+    var desc = ((font.metrics && font.metrics.typo_descender) || -120) / upm;
+    // 字身框竖直中心相对基线的高度（em），各字体不同。
+    var emCenter = (asc + desc) / 2;
 
     var adv = (row && typeof row.adv === "number") ? row.adv : 1;
-    var cx = (adv / 2) * S;
-    var cy = 0.5 * S;
-    var gx = (adv / 2 + row.x / 100) * S;
-    var gy = (0.5 - row.yc / 100) * S;
 
-    // body box (ideographic em box)
+    // 参考中心固定在画布正中：无论该字体 advance 或字身框怎么变，
+    // “规范中心”始终是 (0.5, 0.5)。
+    var cx = W / 2;
+    var cy = H / 2;
+
+    // 把字形的 advance 盒水平中心、字身框竖直中心对齐到参考中心，
+    // 避免 advance<1em 的字体整体向左偏。
+    var originX = cx - (adv / 2) * EM;
+    var baselineY = cy + emCenter * EM;
+    ctx.fillStyle = fg;
+    ctx.fillText(ch, originX, baselineY);
+
+    // 重心：CSV 中相对参考中心的偏移（%em）。
+    var gx = cx + (row.x / 100) * EM;
+    var gy = cy - (row.yc / 100) * EM;
+
+    // 1em 参考方框（居中），代表“规范字身框”。
+    var boxX = cx - EM / 2;
+    var boxY = cy - EM / 2;
     ctx.strokeStyle = lineStrong;
     ctx.lineWidth = 1;
-    ctx.strokeRect(0.5, 0.5, S - 1, S - 1);
+    ctx.strokeRect(boxX + 0.5, boxY + 0.5, EM - 1, EM - 1);
 
-    // faint centre guide lines through the reference centre
+    // 穿过参考中心的辅助线。
     ctx.save();
     ctx.globalAlpha = 0.35;
     ctx.strokeStyle = center;
     ctx.lineWidth = 1;
     ctx.setLineDash([3, 4]);
     ctx.beginPath();
-    ctx.moveTo(cx, 0); ctx.lineTo(cx, S);
-    ctx.moveTo(0, cy); ctx.lineTo(S, cy);
+    ctx.moveTo(boxX, cy); ctx.lineTo(boxX + EM, cy);
+    ctx.moveTo(cx, boxY); ctx.lineTo(cx, boxY + EM);
     ctx.stroke();
     ctx.restore();
 
@@ -492,10 +516,12 @@
     label.appendChild(wt);
     cell.appendChild(label);
 
-    if (!row) {
+    if (!row || state.fontState[font.id] === "error") {
       var empty = document.createElement("div");
       empty.className = "empty-cell";
-      empty.textContent = "此字体无该字";
+      empty.textContent = state.fontState[font.id] === "error"
+        ? "此字体无法在当前浏览器加载"
+        : "此字体无该字";
       cell.appendChild(empty);
       return cell;
     }

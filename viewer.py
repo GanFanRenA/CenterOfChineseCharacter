@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import struct
 import sys
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -134,6 +135,35 @@ for _font in DATA["fonts"]:
             FONT_FILES[f"{_font['id']}/{_font['file']}"] = _path
 
 
+def make_font_web_safe(data: bytes) -> bytes:
+    """在内存中修掉浏览器 OTS 拒绝的字体表，不改动磁盘上的原字体。
+
+    Chromium/Edge 的 OpenType Sanitizer 会拒绝 ``vhea`` 版本号为
+    0x00010001 的字体（部分用户字体如此），表现为 FontFace 加载报
+    “A network error occurred”。这里把该版本号改成标准 1.0
+    (0x00010000)；表长度与字段布局本就是 1.0 的 36 字节，所以只改
+    4 个字节即可，原文件与 manifest 里的 SHA-256 保持不变。
+    """
+    if len(data) < 12 or data[:4] != b"\x00\x01\x00\x00":
+        return data
+    num_tables = struct.unpack_from(">H", data, 4)[0]
+    for i in range(num_tables):
+        rec = 12 + i * 16
+        if rec + 16 > len(data):
+            break
+        if data[rec:rec + 4] != b"vhea":
+            continue
+        offset = struct.unpack_from(">I", data, rec + 8)[0]
+        if offset + 4 > len(data):
+            return data
+        if struct.unpack_from(">I", data, offset)[0] != 0x00010001:
+            return data
+        patched = bytearray(data)
+        struct.pack_into(">I", patched, offset, 0x00010000)
+        return bytes(patched)
+    return data
+
+
 class ViewerHandler(BaseHTTPRequestHandler):
     server_version = "ZixinViewer/1.0"
 
@@ -175,7 +205,7 @@ class ViewerHandler(BaseHTTPRequestHandler):
                 self._send(404, b"font not found", "text/plain; charset=utf-8")
                 return
             mime = FONT_MIME.get(font_path.suffix.lower(), "application/octet-stream")
-            self._send(200, font_path.read_bytes(), mime)
+            self._send(200, make_font_web_safe(font_path.read_bytes()), mime)
             return
 
         self._send(404, b"not found", "text/plain; charset=utf-8")
