@@ -79,7 +79,7 @@ FT_LOAD_RENDER | FT_LOAD_NO_HINTING | FT_LOAD_NO_BITMAP | FT_LOAD_NO_AUTOHINT
 - `corpus_unhinted.py`：GB2312 一级 3755 字重心统计，输出 `gb2312_unhinted_centroids.csv`。
 - `make_examples_figure.py`：生成标注字身框、字身框中心和重心的示例图。
 - `centroid_demo.py`：最早的 Pillow 快速原型（默认开启 hinting，仅作演示，正式结果不要用它）。
-- `analysis/_libs/`：本地安装的 `freetype-py`、`fonttools`；脚本会把该目录加入 `sys.path`。
+- `../vendor/`：本地 vendored 的 `freetype-py`；脚本会把该目录加入 `sys.path`。
 - `output_corpus.txt`：语料统计的运行日志。
 
 运行环境：Python 3.11，numpy、Pillow、freetype-py（fonttools 用于核对字体度量）。

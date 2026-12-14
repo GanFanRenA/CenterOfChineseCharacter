@@ -11,7 +11,7 @@ import sys
 import time
 
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE / "_libs"))
+sys.path.insert(0, str(HERE.parent / "vendor"))
 
 import numpy as np
 import freetype
