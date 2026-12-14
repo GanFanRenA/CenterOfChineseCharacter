@@ -1,0 +1,40 @@
+{
+  "algorithm_version": "centroid-v1",
+  "program_version": "0.1.0",
+  "timestamp": "2026-12-14T19:42:50+08:00",
+  "font": {
+    "id": "noto-sans-sc-400",
+    "family": "Noto Sans SC",
+    "style": "Regular",
+    "weight": 400,
+    "variable": true,
+    "file": "NotoSansSC-VF.ttf",
+    "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+    "version": "2.004-H2"
+  },
+  "render": {
+    "engine": "freetype-py",
+    "freetype_version": "2.13.2",
+    "ppem": 256,
+    "hinting": false,
+    "autohint": false,
+    "mode": "grayscale"
+  },
+  "charset": {
+    "source": "font-cmap",
+    "file": null,
+    "expected_count": 27777,
+    "ok": 27777,
+    "exceptions": 0
+  },
+  "reference": {
+    "x_reference": "advance-box horizontal center",
+    "y_reference": "baseline (positive up)",
+    "y_center_reference": "ideographic em-box vertical center",
+    "em_box_center_pct": 38.0
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5"
+  }
+}

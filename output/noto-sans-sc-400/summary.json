@@ -1,0 +1,138 @@
+{
+  "font_id": "noto-sans-sc-400",
+  "total_input": 27777,
+  "ok": 27777,
+  "exceptions": 0,
+  "x_center_pct": {
+    "n": 27777,
+    "mean": 0.2253169631355509,
+    "std": 2.065151347027961,
+    "min": -27.098142655978506,
+    "max": 22.707649626636915
+  },
+  "y_center_pct": {
+    "n": 27777,
+    "mean": 0.16500829416404775,
+    "std": 1.9598035631504087,
+    "min": -29.53250484053023,
+    "max": 32.43504594073782
+  },
+  "y_baseline_pct": {
+    "n": 27777,
+    "mean": 38.16500829416405,
+    "std": 1.9598035631504087,
+    "min": 8.46749515946977,
+    "max": 70.43504594073782
+  },
+  "ink_area_em2": {
+    "n": 27777,
+    "mean": 0.33341633950774746,
+    "std": 0.04177939173007064,
+    "min": 0.04454339719286152,
+    "max": 0.4602116005093444
+  },
+  "top_x": [
+    {
+      "char": "冫",
+      "codepoint": "U+51AB",
+      "x_center_pct": -27.0981
+    },
+    {
+      "char": "氵",
+      "codepoint": "U+6C35",
+      "x_center_pct": -26.42
+    },
+    {
+      "char": "𩙿",
+      "codepoint": "U+2967F",
+      "x_center_pct": -23.6386
+    },
+    {
+      "char": "飠",
+      "codepoint": "U+98E0",
+      "x_center_pct": -23.3953
+    },
+    {
+      "char": "糹",
+      "codepoint": "U+7CF9",
+      "x_center_pct": -23.2462
+    },
+    {
+      "char": "讠",
+      "codepoint": "U+8BA0",
+      "x_center_pct": -22.9267
+    },
+    {
+      "char": "刂",
+      "codepoint": "U+5202",
+      "x_center_pct": 22.7076
+    },
+    {
+      "char": "阝",
+      "codepoint": "U+961D",
+      "x_center_pct": -22.3125
+    },
+    {
+      "char": "纟",
+      "codepoint": "U+7E9F",
+      "x_center_pct": -22.2368
+    },
+    {
+      "char": "龺",
+      "codepoint": "U+9FBA",
+      "x_center_pct": -22.0776
+    }
+  ],
+  "top_y": [
+    {
+      "char": "乛",
+      "codepoint": "U+4E5B",
+      "y_center_pct": 32.435
+    },
+    {
+      "char": "灬",
+      "codepoint": "U+706C",
+      "y_center_pct": -29.5325
+    },
+    {
+      "char": "爫",
+      "codepoint": "U+722B",
+      "y_center_pct": 29.5241
+    },
+    {
+      "char": "𥫗",
+      "codepoint": "U+25AD7",
+      "y_center_pct": 28.3805
+    },
+    {
+      "char": "龸",
+      "codepoint": "U+9FB8",
+      "y_center_pct": 26.3131
+    },
+    {
+      "char": "𭕄",
+      "codepoint": "U+2D544",
+      "y_center_pct": 25.7013
+    },
+    {
+      "char": "乊",
+      "codepoint": "U+4E4A",
+      "y_center_pct": 25.2981
+    },
+    {
+      "char": "宀",
+      "codepoint": "U+5B80",
+      "y_center_pct": 25.0188
+    },
+    {
+      "char": "罓",
+      "codepoint": "U+7F53",
+      "y_center_pct": 24.7162
+    },
+    {
+      "char": "㓁",
+      "codepoint": "U+34C1",
+      "y_center_pct": 24.206
+    }
+  ]
+}
