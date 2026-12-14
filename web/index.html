@@ -304,6 +304,7 @@
   <div class="legend" aria-label="图例">
     <span class="item"><span class="swatch center"></span>字身框中心（规范中心 0.5,&thinsp;0.5）</span>
     <span class="item"><span class="swatch centroid"></span>墨迹重心（CSV 数据）</span>
+    <span class="item">方框 = 1em 参考框（笔画可伸出框外）</span>
     <span class="item">坐标单位 <code>%em</code>，y 向上为正</span>
   </div>
 
@@ -393,10 +394,9 @@
   function fmtNum(v) { return Number(v).toFixed(4); }
 
   function drawGlyph(canvas, ch, font, row) {
-    // 1em = EM 像素；视野 = WIN em，以参考中心为中心，四周留边距避免切掉笔画。
+    // 1em = EM 像素；画布四周留约 0.2em 留白，避免书法笔画被画布裁切。
     var EM = 176;
-    var WIN = 1.25;
-    var W = EM * WIN;
+    var W = 246;
     var H = W;
     var dpr = window.devicePixelRatio || 1;
     canvas.width = Math.round(W * dpr);
@@ -535,7 +535,7 @@
     [
       ["重心 x", fmtSigned(row.x) + " %em", "x"],
       ["重心 y", fmtSigned(row.yc) + " %em", "y"],
-      ["基线 y", fmtSigned(row.yb) + " %em", ""],
+      ["距基线 y", fmtSigned(row.yb) + " %em", ""],
       ["墨迹面积", fmtNum(row.ink) + " em²", ""]
     ].forEach(function (pair) {
       var k = document.createElement("span");
