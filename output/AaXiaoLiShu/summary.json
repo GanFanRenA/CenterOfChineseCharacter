@@ -1,0 +1,138 @@
+{
+  "font_id": "AaXiaoLiShu",
+  "total_input": 8878,
+  "ok": 8878,
+  "exceptions": 0,
+  "x_center_pct": {
+    "n": 8878,
+    "mean": -0.3596878816259782,
+    "std": 2.278015865090853,
+    "min": -13.143834198732524,
+    "max": 10.873371117327245
+  },
+  "y_center_pct": {
+    "n": 8878,
+    "mean": -1.659071356823399,
+    "std": 2.097777608945957,
+    "min": -11.82944684081738,
+    "max": 10.53506317546573
+  },
+  "y_baseline_pct": {
+    "n": 8878,
+    "mean": 33.3409286431766,
+    "std": 2.097777608945957,
+    "min": 23.17055315918262,
+    "max": 45.53506317546573
+  },
+  "ink_area_em2": {
+    "n": 8878,
+    "mean": 0.18478120151621197,
+    "std": 0.029571844696602522,
+    "min": 0.010608867570465686,
+    "max": 0.2814777449065564
+  },
+  "top_x": [
+    {
+      "char": "纩",
+      "codepoint": "U+7EA9",
+      "x_center_pct": -13.1438
+    },
+    {
+      "char": "疒",
+      "codepoint": "U+7592",
+      "x_center_pct": -13.0113
+    },
+    {
+      "char": "旷",
+      "codepoint": "U+65F7",
+      "x_center_pct": -12.3083
+    },
+    {
+      "char": "趴",
+      "codepoint": "U+8DB4",
+      "x_center_pct": -11.9663
+    },
+    {
+      "char": "犷",
+      "codepoint": "U+72B7",
+      "x_center_pct": -11.8976
+    },
+    {
+      "char": "圹",
+      "codepoint": "U+5739",
+      "x_center_pct": -11.2404
+    },
+    {
+      "char": "勹",
+      "codepoint": "U+52F9",
+      "x_center_pct": 10.8734
+    },
+    {
+      "char": "扩",
+      "codepoint": "U+6269",
+      "x_center_pct": -10.3144
+    },
+    {
+      "char": "广",
+      "codepoint": "U+5E7F",
+      "x_center_pct": -10.2713
+    },
+    {
+      "char": "匚",
+      "codepoint": "U+531A",
+      "x_center_pct": -9.688
+    }
+  ],
+  "top_y": [
+    {
+      "char": "丛",
+      "codepoint": "U+4E1B",
+      "y_center_pct": -11.8294
+    },
+    {
+      "char": "辶",
+      "codepoint": "U+8FB6",
+      "y_center_pct": -11.2243
+    },
+    {
+      "char": "么",
+      "codepoint": "U+4E48",
+      "y_center_pct": -10.7913
+    },
+    {
+      "char": "上",
+      "codepoint": "U+4E0A",
+      "y_center_pct": -10.7211
+    },
+    {
+      "char": "严",
+      "codepoint": "U+4E25",
+      "y_center_pct": 10.5351
+    },
+    {
+      "char": "立",
+      "codepoint": "U+7ACB",
+      "y_center_pct": -10.3812
+    },
+    {
+      "char": "主",
+      "codepoint": "U+4E3B",
+      "y_center_pct": -9.9482
+    },
+    {
+      "char": "卩",
+      "codepoint": "U+5369",
+      "y_center_pct": 9.8346
+    },
+    {
+      "char": "洫",
+      "codepoint": "U+6D2B",
+      "y_center_pct": -9.5715
+    },
+    {
+      "char": "止",
+      "codepoint": "U+6B62",
+      "y_center_pct": -9.4631
+    }
+  ]
+}

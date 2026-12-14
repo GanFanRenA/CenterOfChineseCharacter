@@ -1,0 +1,138 @@
+{
+  "font_id": "AaGuoFengYaYunDongFangHeiTi",
+  "total_input": 20907,
+  "ok": 20907,
+  "exceptions": 0,
+  "x_center_pct": {
+    "n": 20907,
+    "mean": 0.2095006581165395,
+    "std": 1.6526025195531018,
+    "min": -27.44435063266212,
+    "max": 9.725367256765171
+  },
+  "y_center_pct": {
+    "n": 20907,
+    "mean": 4.04167341527089,
+    "std": 2.5439349010759287,
+    "min": -28.23631049655346,
+    "max": 34.022937013941494
+  },
+  "y_baseline_pct": {
+    "n": 20907,
+    "mean": 36.3416734152709,
+    "std": 2.5439349010759287,
+    "min": 4.063689503446542,
+    "max": 66.3229370139415
+  },
+  "ink_area_em2": {
+    "n": 20907,
+    "mean": 0.30993053105521723,
+    "std": 0.04872458534900559,
+    "min": 0.015623743393841913,
+    "max": 0.483767760033701
+  },
+  "top_x": [
+    {
+      "char": "阝",
+      "codepoint": "U+961D",
+      "x_center_pct": -27.4444
+    },
+    {
+      "char": "彳",
+      "codepoint": "U+5F73",
+      "x_center_pct": -25.8186
+    },
+    {
+      "char": "冫",
+      "codepoint": "U+51AB",
+      "x_center_pct": -25.2771
+    },
+    {
+      "char": "氵",
+      "codepoint": "U+6C35",
+      "x_center_pct": -25.0163
+    },
+    {
+      "char": "訁",
+      "codepoint": "U+8A01",
+      "x_center_pct": -24.7463
+    },
+    {
+      "char": "犭",
+      "codepoint": "U+72AD",
+      "x_center_pct": -24.4304
+    },
+    {
+      "char": "扌",
+      "codepoint": "U+624C",
+      "x_center_pct": -23.8753
+    },
+    {
+      "char": "忄",
+      "codepoint": "U+5FC4",
+      "x_center_pct": -22.814
+    },
+    {
+      "char": "亻",
+      "codepoint": "U+4EBB",
+      "x_center_pct": -22.7296
+    },
+    {
+      "char": "钅",
+      "codepoint": "U+9485",
+      "x_center_pct": -21.1463
+    }
+  ],
+  "top_y": [
+    {
+      "char": "冖",
+      "codepoint": "U+5196",
+      "y_center_pct": 34.0229
+    },
+    {
+      "char": "亠",
+      "codepoint": "U+4EA0",
+      "y_center_pct": 33.482
+    },
+    {
+      "char": "艹",
+      "codepoint": "U+8279",
+      "y_center_pct": 32.7291
+    },
+    {
+      "char": "乛",
+      "codepoint": "U+4E5B",
+      "y_center_pct": 32.4397
+    },
+    {
+      "char": "灬",
+      "codepoint": "U+706C",
+      "y_center_pct": -28.2363
+    },
+    {
+      "char": "宀",
+      "codepoint": "U+5B80",
+      "y_center_pct": 28.1215
+    },
+    {
+      "char": "罓",
+      "codepoint": "U+7F53",
+      "y_center_pct": 26.3664
+    },
+    {
+      "char": "爫",
+      "codepoint": "U+722B",
+      "y_center_pct": 25.4702
+    },
+    {
+      "char": "罒",
+      "codepoint": "U+7F52",
+      "y_center_pct": 24.6503
+    },
+    {
+      "char": "丷",
+      "codepoint": "U+4E37",
+      "y_center_pct": 24.3091
+    }
+  ]
+}

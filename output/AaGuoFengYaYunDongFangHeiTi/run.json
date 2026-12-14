@@ -1,0 +1,40 @@
+{
+  "algorithm_version": "centroid-v1",
+  "program_version": "0.1.0",
+  "timestamp": "2026-12-14T20:37:22+08:00",
+  "font": {
+    "id": "AaGuoFengYaYunDongFangHeiTi",
+    "family": "Aa国风雅韵东方黑体",
+    "style": "Regular",
+    "weight": 400,
+    "variable": false,
+    "file": "AaGuoFengYaYunDongFangHeiTi-2.ttf",
+    "sha256": "014f122e49c01a9082670b4a07ad23c8bb4c28242a9225e8f32e382b53c0dffe",
+    "version": "Version 1.000"
+  },
+  "render": {
+    "engine": "freetype-py",
+    "freetype_version": "2.13.2",
+    "ppem": 256,
+    "hinting": false,
+    "autohint": false,
+    "mode": "grayscale"
+  },
+  "charset": {
+    "source": "font-cmap",
+    "file": null,
+    "expected_count": 20907,
+    "ok": 20907,
+    "exceptions": 0
+  },
+  "reference": {
+    "x_reference": "advance-box horizontal center",
+    "y_reference": "baseline (positive up)",
+    "y_center_reference": "ideographic em-box vertical center",
+    "em_box_center_pct": 32.300000000000004
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "algorithm_version": "centroid-v1",
+  "program_version": "0.1.0",
+  "timestamp": "2026-12-14T20:35:41+08:00",
+  "font": {
+    "id": "AaChaoQingHuYan-YueDuSong",
+    "family": "AaCQHY YDS (Non-Commercial Use)",
+    "style": "Regular",
+    "weight": 400,
+    "variable": false,
+    "file": "AaChaoQingHuYan-YueDuSong-2.ttf",
+    "sha256": "6e466b6a43ed7a40438dd5ec178b36cca28b8a13400e3e9af4cc9b0970b4e07e",
+    "version": "Version 1.000"
+  },
+  "render": {
+    "engine": "freetype-py",
+    "freetype_version": "2.13.2",
+    "ppem": 256,
+    "hinting": false,
+    "autohint": false,
+    "mode": "grayscale"
+  },
+  "charset": {
+    "source": "font-cmap",
+    "file": null,
+    "expected_count": 20903,
+    "ok": 20903,
+    "exceptions": 0
+  },
+  "reference": {
+    "x_reference": "advance-box horizontal center",
+    "y_reference": "baseline (positive up)",
+    "y_center_reference": "ideographic em-box vertical center",
+    "em_box_center_pct": 30.2
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5"
+  }
+}

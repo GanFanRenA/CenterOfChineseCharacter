@@ -5,5 +5,68 @@
     "han_count": 27777,
     "updated_at": "2026-12-14T19:42:50+08:00",
     "output_dir": "noto-sans-sc-400"
+  },
+  "AaChaoQingHuYan-YueDuSong": {
+    "family": "AaCQHY YDS (Non-Commercial Use)",
+    "weight": 400,
+    "han_count": 20903,
+    "updated_at": "2026-12-14T20:35:41+08:00",
+    "output_dir": "AaChaoQingHuYan-YueDuSong"
+  },
+  "AaGuoFengYaYunDongFangHeiTi": {
+    "family": "Aa国风雅韵东方黑体",
+    "weight": 400,
+    "han_count": 20907,
+    "updated_at": "2026-12-14T20:37:22+08:00",
+    "output_dir": "AaGuoFengYaYunDongFangHeiTi"
+  },
+  "AaMeiRenZhuan-JianFan": {
+    "family": "Aa美人篆（简繁）",
+    "weight": 400,
+    "han_count": 8970,
+    "updated_at": "2026-12-14T20:38:08+08:00",
+    "output_dir": "AaMeiRenZhuan-JianFan"
+  },
+  "AaShiJianHuiSuXianTiaoYuanTi": {
+    "family": "Aa时间回溯线条圆体",
+    "weight": 400,
+    "han_count": 20907,
+    "updated_at": "2026-12-14T20:40:09+08:00",
+    "output_dir": "AaShiJianHuiSuXianTiaoYuanTi"
+  },
+  "AaSongHuiZongGuoBaoShouJinShu": {
+    "family": "Aa宋徽宗国宝瘦金书",
+    "weight": 400,
+    "han_count": 20903,
+    "updated_at": "2026-12-14T20:42:20+08:00",
+    "output_dir": "AaSongHuiZongGuoBaoShouJinShu"
+  },
+  "AaXiaoLiShu": {
+    "family": "Aaxiaolishu",
+    "weight": 400,
+    "han_count": 8878,
+    "updated_at": "2026-12-14T20:43:03+08:00",
+    "output_dir": "AaXiaoLiShu"
+  },
+  "AiDianGanFengYingBiXingShu": {
+    "family": "AiDian-QianFengYingBiXingShu",
+    "weight": 400,
+    "han_count": 6763,
+    "updated_at": "2026-12-14T20:43:34+08:00",
+    "output_dir": "AiDianGanFengYingBiXingShu"
+  },
+  "LuoGuoChengMaoBiXiaoXingJianTi": {
+    "family": "Luoguocheng-maobixiaoxingjianti",
+    "weight": 400,
+    "han_count": 6770,
+    "updated_at": "2026-12-14T20:44:04+08:00",
+    "output_dir": "LuoGuoChengMaoBiXiaoXingJianTi"
+  },
+  "YeZiGongChangZuiHanJiangXingCao": {
+    "family": "YEFONTZuiHanJiangXingCao 標準",
+    "weight": 400,
+    "han_count": 6769,
+    "updated_at": "2026-12-14T20:44:38+08:00",
+    "output_dir": "YeZiGongChangZuiHanJiangXingCao"
   }
 }
